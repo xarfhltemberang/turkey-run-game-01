@@ -8,8 +8,11 @@ export const PLAYER_X = 190;
 export const PIXELS_PER_METRE = 25;
 export const ESCAPE_DISTANCE = 1000; // metres to the forest gate
 
-export const GRAVITY = 1800;
-export const JUMP_SPEED = 900; // airtime 1.0 s, apex 225 px
+export const GRAVITY = 1250;
+export const JUMP_SPEED = 750; // airtime 1.2 s, apex 225 px — long enough that a
+// jump started a fair distance out still clears the fence instead of landing
+// on its far edge (the first playtest's three hits in 100 m were all jumps
+// started ~190 px out, which the old 1.0 s jump could never clear).
 export const DUCK_HEIGHT = 34;
 export const STAND_HEIGHT = 62;
 export const PLAYER_WIDTH = 56;
@@ -17,9 +20,9 @@ export const PLAYER_WIDTH = 56;
 export const STAGES = [
   // gapMin is always wider than one full jump at the stage's top speed, so
   // every obstacle is clearable on its own — no two hazards ever overlap a jump.
-  { name: 'THE FARMYARD', from: 0, to: 300, speed: 250, gapMin: 340, gapMax: 580 },
-  { name: 'THE BARN', from: 300, to: 650, speed: 300, gapMin: 400, gapMax: 560 },
-  { name: 'THE KITCHEN', from: 650, to: 1000, speed: 350, gapMin: 480, gapMax: 560 },
+  { name: 'THE FARMYARD', from: 0, to: 300, speed: 250, gapMin: 400, gapMax: 620 },
+  { name: 'THE BARN', from: 300, to: 650, speed: 300, gapMin: 460, gapMax: 600 },
+  { name: 'THE KITCHEN', from: 650, to: 1000, speed: 350, gapMin: 580, gapMax: 660 },
 ];
 
 export const FARMER_START_GAP = 70; // 0 = caught, 100 = far behind

@@ -32,7 +32,7 @@ export const OBSTACLE_OVEN = 'oven';
 export const OBSTACLE_KNIFE = 'knife';
 export const OBSTACLE_HAY = 'hay';
 
-const KNIFE_FALL_TIME = 0.9; // seconds from warning shadow to stuck blade
+export const KNIFE_FALL_TIME = 0.9; // seconds from warning shadow to stuck blade
 const HIDE_TIME = 1.6;
 
 function stageIndexFor(distance) {
@@ -149,7 +149,10 @@ function rectsOverlap(a, b) {
 function playerBox(world) {
   const p = world.player;
   const height = p.ducking ? DUCK_HEIGHT : STAND_HEIGHT;
-  return { x: p.x - 8, y: p.y + (STAND_HEIGHT - height), w: PLAYER_WIDTH - 10, h: height - 4 };
+  // Forgiving core-body hitbox: the tail feathers and beak tip (the outer
+  // ~10 px each side of the art) never count as a hit, so a jump that clears
+  // the obstacle visually is never punished for the art's outline.
+  return { x: p.x + 2, y: p.y + (STAND_HEIGHT - height), w: 30, h: height - 4 };
 }
 
 function hitPlayer(world, what) {
@@ -279,8 +282,9 @@ export function stepWorld(world, dt, input) {
   if (!world.hidden) {
     for (const o of world.obstacles) {
       if (o.kind === OBSTACLE_HAY) continue; // hay is shelter, not a hazard
-      // Forgiving hitbox: shrink each obstacle a little.
-      const ob = { x: o.x + 6, y: o.y + 6, w: o.w - 12, h: o.h - 6 };
+      // Forgiving hitbox: shrink each obstacle a little, so the turkey's
+      // landing just past an edge it visibly cleared is never a hit.
+      const ob = { x: o.x + 10, y: o.y + 12, w: o.w - 20, h: o.h - 12 };
       if (rectsOverlap(box, ob)) {
         hitPlayer(world, o.kind);
         if (world.over) return;
@@ -290,7 +294,7 @@ export function stepWorld(world, dt, input) {
     // A falling knife hurts only while it is dropping onto the turkey.
     for (const k of world.knivesFalling) {
       if (!k.landed && k.t > KNIFE_FALL_TIME * 0.55) {
-        const kb = { x: k.x + 6, y: k.y, w: k.size.w - 12, h: k.size.h };
+        const kb = { x: k.x + 10, y: k.y, w: k.size.w - 20, h: k.size.h };
         if (rectsOverlap(box, kb)) {
           hitPlayer(world, 'knife');
           if (world.over) return;
