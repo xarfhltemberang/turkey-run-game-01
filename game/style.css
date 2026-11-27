@@ -1,0 +1,39 @@
+/* Gobble Dash — page chrome around the game canvas. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #2b1d12;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  width: min(960px, 96vw);
+  padding: 12px 0 8px;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #7ec8e3;
+  border: 4px solid #7b241c;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#hint {
+  margin: 8px 4px 0;
+  color: #f2c14e;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+}
